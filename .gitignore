@@ -1,0 +1,58 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments and local package caches
+.venv/
+venv/
+env/
+.cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Experiment outputs and generated artifacts
+outputs/
+checkpoints/
+evaluation/
+wandb/
+lightning_logs/
+tensorboard/
+runs/
+
+# Local datasets and heavy arrays
+data/
+*.zarr/
+*.h5
+*.hdf5
+*.npy
+*.npz
+
+# Model weights
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.onnx
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+third_party/
+docs/

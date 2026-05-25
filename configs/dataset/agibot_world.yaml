@@ -1,0 +1,49 @@
+defaults:
+  - base_dataset
+
+# AgiBotWorld dataset: built once via iws_agibot.preprocess into a Zarr DirectoryStore.
+# `dataset_dir` must point at the Zarr root (not the raw extracted episodes).
+dataset_dir: ${oc.env:PROJECT_DIR}/data/processed/agibot_train_${dataset.resolution}.zarr
+
+_target_: iws_agibot.agibot_world_dataset.AgibotWorldDataset
+
+# windowing
+horizon: 16
+val_horizon: 16
+n_frames: ${dataset.horizon}
+context_length: 2
+frame_skip: ${dataset.skip_frame}
+skip_frame: 1
+pad_before: 1
+pad_after: 7
+skip_idx: 1
+goal_sample: intermediate
+
+# training/val split
+seed: 42
+val_ratio: 0.05
+
+# obs / action
+resolution: 128
+observation_shape: [3, "${dataset.resolution}", "${dataset.resolution}"]
+obs_keys: [head_color]
+low_dim_keys: []
+delta_action: true
+rotation_rep: rotation_6d
+use_cache: false
+load_mask: false
+aug_mode: none
+
+action_mode: agibot_world
+
+shape_meta:
+  action:
+    shape:
+    - 41              # full proprio-delta (joints 14 + EE pose 14 + grippers 2 + head 2 + waist 2 + base 7)
+  obs:
+    head_color:
+      shape:
+      - 3
+      - "${dataset.resolution}"
+      - "${dataset.resolution}"
+      type: rgb
